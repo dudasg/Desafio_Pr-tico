@@ -9,7 +9,7 @@ const categoriesData = {
         breadcrumb: "CAPACETES",
         tagline: "Cuide da sua proteção e estilo nas pistas e ruas",
         desc: "Linha completa de capacetes esportivos, articulados e urbanos com certificação máxima, aerodinâmica avançada e visor antirrisco.",
-        img: "img/capacete.jpg",
+        img: "img/capacete.jpg.jpeg",
         subMenu: ["ESPORTIVOS", "ARTICULADOS", "ABERTOS / URBANO", "VISEIRAS & PEÇAS"],
         sideNote: "Proteção de alto impacto com conforto térmico e design agressivo.",
         products: [
@@ -100,7 +100,7 @@ const categoriesData = {
         breadcrumb: "FREIOS & PNEUS",
         tagline: "Controle absoluto e aderência em qualquer curva",
         desc: "Pastilhas sinterizadas, lonas, discos de freio e pneus para cidade, estrada ou pista seca e molhada.",
-        img: "img/acessorio4.jpg",
+        img: "img/pneu.jpeg",
         subMenu: ["PASTILHAS DE FREIO", "DISCOS & LONAS", "PNEUS STREET", "CÂMARAS DE AR"],
         sideNote: "Frenagem segura e estabilidade garantida em todas as condições.",
         products: [
@@ -130,7 +130,7 @@ const categoriesData = {
         breadcrumb: "BAÚS, LUVAS & ACESSÓRIOS",
         tagline: "Equipe sua moto com praticidade e visual agressivo",
         desc: "Baús reforçados, suportes de celular, retrovisores esportivos, manoplas, capas de chuva e protetores de carenagem.",
-        img: "img/acessorio5.jpg",
+        img: "img/luvas.jpeg",
         subMenu: ["BAÚS & BAGAGEIROS", "LUVAS & CAPAS", "RETROVISORES", "PROTETORES / SLIDERS"],
         sideNote: "Tudo para o conforto do motociclista no trabalho ou viagem.",
         products: [
@@ -178,8 +178,11 @@ function renderCategory(catKey) {
     document.getElementById("dash-num").textContent = data.num;
     document.getElementById("dash-side-desc").textContent = data.sideNote;
 
-    const heroIcon = document.getElementById("cat-hero-icon");
-    heroIcon.className = `fas ${data.icon}`;
+    const heroImg = document.getElementById("cat-hero-img");
+    if (heroImg) {
+        heroImg.src = data.img;
+        heroImg.alt = data.breadcrumb;
+    }
 
     const subList = document.getElementById("dash-sub-list");
     subList.innerHTML = data.subMenu
@@ -344,7 +347,7 @@ document.getElementById("dash-sub-list").addEventListener("click", (e) => {
 // 4. PARALLAX SUTIL NA MOTO DO HERO AO MOVER O MOUSE
 // ==========================================================================
 const heroSection = document.querySelector(".moto-hero");
-const heroBg = document.querySelector(".container1");
+const heroBg = document.querySelector(".hero-bg-image");
 
 if (heroSection && heroBg) {
     heroSection.addEventListener("mousemove", (e) => {

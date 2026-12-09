@@ -32,16 +32,11 @@ body {
     overflow-x: hidden;
 }
 
-.container1 {
-    margin-top: 5%;
-    background-image: url("img/moto-hero2.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    height: 80dvh;
-}
-
-.container hero-content-wrap{
-
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
 /* Classe que alterna entre a tela inicial e a página dedicada da vitrine */
@@ -185,7 +180,7 @@ body {
 /* ==========================================================================
    2. HERO ENTRADA (COM A HONDA CBR EMPINANDO NA PISTA)
    ========================================================================== */
-.hero-mahindra {
+.moto-hero {
     min-height: 100vh;
     position: relative;
     display: flex;
@@ -195,13 +190,13 @@ body {
     overflow: hidden;
 }
 
-/* Salve a imagem da Honda empinando na pasta do projeto como moto-hero.jpg */
+/* Imagem de fundo da moto no hero */
 .hero-bg-image {
     position: absolute;
     inset: 0;
-    background-image: url('https://www.estadao.com.br/jornal-do-carro/motos/nova-moto-esportiva-italiana-chega-para-brigar-com-r3-e-ninja-400-conheca/?srsltid=AY6E963hLJlqi84lMG6XqhZhxHNJyF-R46BubQ5PTAMrsKjJJHSDCiIe');
+    background-image: url('img/moto-hero2.jpg');
     background-size: cover;
-    background-position: 32% center;
+    background-position: center center;
     z-index: 1;
 }
 
@@ -588,17 +583,26 @@ body {
 }
 
 .squadro-hero-icon {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
     border-radius: 50%;
+    overflow: hidden;
     background: radial-gradient(circle, rgba(255, 107, 0, 0.22), rgba(88, 37, 126, 0.12) 70%);
-    border: 1px solid rgba(255, 107, 0, 0.3);
+    border: 2px solid rgba(255, 107, 0, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 6.5rem;
+    font-size: 3.5rem;
     color: var(--laranja-logo);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.squadro-hero-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .squadro-dashboard {
@@ -1096,8 +1100,11 @@ body {
    RESPONSIVIDADE
    ========================================================================== */
 @media (max-width: 960px) {
-    .hero-bg-image { background-position: 55% center; }
-    /* .hero-giant-title { font-size: 3.6rem; } */
+    .hero-bg-image {
+        background-image: url('img/moto-hero.jpg');
+        background-position: 55% center;
+    }
+    .hero-giant-title { font-size: 3.6rem; }
     .specs-grid, .location-grid { grid-template-columns: 1fr; }
     .spec-box { border-right: none; border-bottom: 1px solid var(--borda); padding: 12px 0; }
     .acc-title { font-size: 1.65rem; }
@@ -1111,13 +1118,6 @@ body {
     .nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-dark); padding: 20px; }
     .nav.active { display: block; }
     .nav-list { flex-direction: column; gap: 16px; }
-    .container1 {
-    margin-top: 5%;
-    background-image: url("img/moto-hero.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    height: 80dvh;
-}
 }
 
 /* ==========================================================================
